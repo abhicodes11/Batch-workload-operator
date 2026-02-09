@@ -1,0 +1,23 @@
+apiVersion: batch.example.com/v1alpha1
+kind: BatchWorkload
+metadata:
+  name: test-workload
+spec:
+  replicas: 5
+  nodeSelector:
+    region: us-west
+    type: edge
+  image: nginx:latest
+  command: ["nginx", "-g", "daemon off;"]
+  batchSize: 2
+  timeout: 60s
+---
+apiVersion: batch.example.com/v1alpha1
+kind: BatchWorkload
+metadata:
+  name: minimal-workload
+spec:
+  replicas: 2
+  image: busybox:latest
+  command: ["sleep", "3600"]
+  batchSize: 1
